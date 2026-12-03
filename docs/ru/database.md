@@ -54,6 +54,16 @@ erDiagram
 
 `v_revenue_latest` разбивает ряды по `series_id`, полному периоду, мере и единице, затем сортирует по отчётному году/месяцу публикации и идентификаторам документа/файла. Это удобное представление, а не утверждение о формальной политике ревизий КГД. Для анализа редакций и конкретных публикаций используйте `v_revenue_observation`.
 
+## Переносимые Parquet и ZStandard-слепки
+
+`make snapshot` экспортирует каждую таблицу и представление в `data/parquet/<объект>.parquet` и сжимает полную DuckDB в `data/arm_tax_stats.duckdb.zst`. Манифест `data/parquet/manifest.json` содержит схемы, число строк, размеры и SHA-256. Каждый Parquet-объект сравнивается с источником через `EXCEPT ALL` в обе стороны, а сжатая база проверяется потоковой распаковкой.
+
+```sql
+SELECT * FROM read_parquet('data/parquet/v_revenue_latest.parquet') LIMIT 10;
+```
+
+Для восстановления рабочей базы выполните `make clean && make decompress`. Распаковка не перезаписывает существующий файл. Parquet-файлы также пакетируются в `data/release/arm_tax_stats-parquet.zip`; готовые артефакты публикуются в [GitHub Releases](https://github.com/opendataam/arm-tax-stats/releases). Сгенерированные артефакты не версионируются в git.
+
 ## Примеры запросов
 
 ```sql

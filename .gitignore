@@ -14,6 +14,11 @@ data/raw/
 data/*.duckdb
 data/*.duckdb.wal
 data/*.building.duckdb
+data/*.decompressing.duckdb
+data/*.duckdb.zst*
+data/parquet/
+data/parquet.building/
+data/parquet.previous/
 data/export/
 data/release/
 data/notebook-preview/

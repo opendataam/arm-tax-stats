@@ -14,6 +14,7 @@ make build            # final trilingual database
 make qc
 make docs
 make notebook
+make snapshot
 ```
 
 `make all` runs the same sequence after installation. The raw snapshot is intentionally outside git; the small manifests and translation CSV files are suitable for version control. A reproducible data release should include `data/raw/`, `data/catalog/`, `data/translations/`, the DuckDB file and a checksum manifest.

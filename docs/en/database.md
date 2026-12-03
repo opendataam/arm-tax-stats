@@ -54,6 +54,16 @@ To query Russian labels, select `indicator_ru`, `unit_ru`, `legal_act_ru`, etc.;
 
 `v_revenue_latest` partitions by `series_id`, full period, measure and unit, then orders by publication reference year/month and document/file identifiers. It is a convenience view, not a claim that SRC applies a formal revision policy. Use `v_revenue_observation` when the publication itself matters or when analysing revisions.
 
+## Portable Parquet and ZStandard snapshots
+
+`make snapshot` exports every table and view to `data/parquet/<object>.parquet` and compresses the complete DuckDB file to `data/arm_tax_stats.duckdb.zst`. The manifest `data/parquet/manifest.json` records schemas, row counts, sizes and SHA-256 checksums. Every Parquet object is compared with its source using `EXCEPT ALL` in both directions; the compressed database is verified by streaming decompression.
+
+```sql
+SELECT * FROM read_parquet('data/parquet/v_revenue_latest.parquet') LIMIT 10;
+```
+
+To restore the working database, run `make clean && make decompress`. Decompression refuses to overwrite an existing file. The Parquet set is also packaged as `data/release/arm_tax_stats-parquet.zip`; ready-made artifacts are published in [GitHub Releases](https://github.com/opendataam/arm-tax-stats/releases). Generated artifacts are not versioned in git.
+
 ## Example queries
 
 ```sql

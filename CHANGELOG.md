@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Portable Parquet snapshots of every DuckDB table and view, with schemas, row counts, sizes and SHA-256 checksums in `data/parquet/manifest.json`, plus a redistributable ZIP package.
+- ZStandard-compressed DuckDB artifacts, safe decompression and exact round-trip verification.
+- `make snapshot` and `make decompress` commands, integrated into the full pipeline and trilingual documentation.
+- GitHub Release data snapshots with the compressed DuckDB, Parquet ZIP and `SHA256SUMS`.
+
 ## [0.1.0]
 
 ### Added

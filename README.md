@@ -20,7 +20,7 @@ Python 3.10+ is required. `make install` uses `uv` when available and otherwise 
 
 ```bash
 make install
-make all       # catalogue → download → build → translate → final build → docs → notebooks
+make all       # catalogue → download → build → translate → final build → docs → notebooks → snapshot
 make qc        # show the quality checks stored in qc_summary
 ```
 
@@ -34,6 +34,40 @@ make build
 Manual terminology belongs in `data/translations/overrides.csv`; it takes precedence over machine translation. Machine translations are marked in `translation.method` and are not represented as human-reviewed.
 
 To rebuild from an already collected snapshot without touching SRC or the translation service, run `make build && make docs`.
+
+## Parquet and ZStandard snapshots
+
+To create a portable snapshot of the current database, run:
+
+```bash
+make snapshot
+```
+
+This produces:
+
+- `data/parquet/<object>.parquet` — every table and view as a separate Parquet file, using Parquet's ZStandard compression;
+- `data/parquet/manifest.json` — object names, schemas, row counts, file sizes and SHA-256 checksums, plus the source/compressed DuckDB metadata and compression ratio;
+- `data/arm_tax_stats.duckdb.zst` — the complete DuckDB file compressed with ZStandard level 19;
+- `data/release/arm_tax_stats-parquet.zip` — all 28 Parquet files and the manifest in one download package.
+
+Ready-made snapshots are published in [GitHub Releases](https://github.com/opendataam/arm-tax-stats/releases).
+
+The exporter verifies every Parquet object with an exact two-way `EXCEPT ALL` comparison and decompresses the `.zst` stream to compare its SHA-256 with the original DuckDB. These generated artifacts are not versioned in git.
+
+Read Parquet directly with DuckDB or other Arrow-compatible tools:
+
+```bash
+duckdb -c "SELECT * FROM read_parquet('data/parquet/v_revenue_latest.parquet') LIMIT 10"
+```
+
+To restore the working DuckDB from the compressed snapshot:
+
+```bash
+make clean        # removes only the uncompressed working database; snapshots are preserved
+make decompress   # restores data/arm_tax_stats.duckdb and checks the manifest checksum
+```
+
+Decompression refuses to overwrite an existing database. The command-line tool `zstd` is required (`brew install zstd` on macOS or `apt install zstd` on Debian/Ubuntu). `make all` performs this snapshot step after building the database and executing the notebooks.
 
 ## Query
 
@@ -130,7 +164,9 @@ make notebook
 │   ├── catalog/                source manifests (suitable for git)
 │   ├── translations/           translation memory and terminology overrides
 │   ├── raw/                    collected source snapshot (not versioned)
-│   └── arm_tax_stats.duckdb    result (not versioned)
+│   ├── arm_tax_stats.duckdb    working database (not versioned)
+│   ├── arm_tax_stats.duckdb.zst ZStandard snapshot (not versioned)
+│   └── parquet/                per-object Parquet files + manifest (not versioned)
 └── docs/
     ├── en/, hy/, ru/           localized documentation, inventories and examples.ipynb
     └── data_dictionary.md      generated table and column reference

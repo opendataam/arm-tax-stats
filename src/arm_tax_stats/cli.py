@@ -4,7 +4,7 @@ import logging
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="arm-tax-stats")
-    parser.add_argument("command", choices=("catalog", "fetch", "build", "translate", "docs", "qc"))
+    parser.add_argument("command", choices=("catalog", "fetch", "build", "translate", "docs", "qc", "snapshot", "decompress"))
     parser.add_argument("--offline", action="store_true", help="Only refresh the translation manifest, without network requests")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
@@ -28,3 +28,9 @@ def main() -> None:
     elif args.command == "qc":
         from .build import print_qc
         print_qc()
+    elif args.command == "snapshot":
+        from .snapshot import create_snapshot
+        create_snapshot()
+    elif args.command == "decompress":
+        from .snapshot import decompress_database
+        decompress_database()
