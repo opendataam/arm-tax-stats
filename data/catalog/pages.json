@@ -1,0 +1,26 @@
+[
+  {
+    "lang": "hy",
+    "section_id": 127,
+    "url": "https://src.am/am/taxStatisticsPage?id=127",
+    "title": "ՀՀ ՊԵԿ",
+    "fetched_at": "2026-12-03T11:04:11.971021+00:00",
+    "sha256": "e7cffccb3da0bf2b890d7de5b24b7dc74042daded74b8e63d694e3f322c33a17"
+  },
+  {
+    "lang": "ru",
+    "section_id": 127,
+    "url": "https://src.am/ru/taxStatisticsPage?id=127",
+    "title": "О КГД РА",
+    "fetched_at": "2026-12-03T11:04:11.971021+00:00",
+    "sha256": "e44985168e317c43469d9ea4897245d9b2319187045d408203893615dfb7c3e4"
+  },
+  {
+    "lang": "en",
+    "section_id": 127,
+    "url": "https://src.am/en/taxStatisticsPage?id=127",
+    "title": "RA SRC",
+    "fetched_at": "2026-12-03T11:04:11.971021+00:00",
+    "sha256": "22d669366d79e062bff64f74c3e09fe6cbb62e838144247b2329d10c53f80471"
+  }
+]

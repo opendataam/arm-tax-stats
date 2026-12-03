@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "title_am": "Խոշոր հարկ վճարողների մոնիտորինգ",
+    "title_ru": "ониторинг крупных налогоплательщиков",
+    "title_en": "Large Taxpayer Monitoring",
+    "sequence": 2,
+    "created_at": "2022-11-24T13:39:33.000000Z",
+    "updated_at": "2022-11-24T13:39:33.000000Z"
+  },
+  {
+    "id": 2,
+    "title_am": "ՀՀ ՊԵԿ կողմից վերահսկվող եկամուտների վերաբերյալ",
+    "title_ru": "О доходах, контролируемых КГД РА",
+    "title_en": "Regarding revenues controlled by the RA SRC",
+    "sequence": 1,
+    "created_at": "2022-11-24T13:39:33.000000Z",
+    "updated_at": "2022-11-24T13:39:33.000000Z"
+  }
+]
