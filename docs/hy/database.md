@@ -62,7 +62,7 @@ erDiagram
 SELECT * FROM read_parquet('data/parquet/v_revenue_latest.parquet') LIMIT 10;
 ```
 
-Աշխատանքային բազան վերականգնելու համար կատարեք `make clean && make decompress`։ Ապասեղմումը չի վերագրում առկա ֆայլի վրա։ Parquet ֆայլերը նաև փաթեթավորվում են `data/release/arm_tax_stats-parquet.zip` տեսքով, իսկ պատրաստի արխիվները հրապարակվում են [GitHub Releases](https://github.com/opendataam/arm-tax-stats/releases) բաժնում։ Ստեղծված արխիվները git-ում չեն տարբերակվում։
+Աշխատանքային բազան վերականգնելու համար կատարեք `make clean && make decompress`։ Ապասեղմումը չի վերագրում առկա ֆայլի վրա։ Parquet ֆայլերը նաև փաթեթավորվում են `data/release/arm_tax_stats-parquet.zip` տեսքով, իսկ պատրաստի արխիվները հրապարակվում են [GitHub Releases](https://github.com/opendataam/arm-tax-stats/releases) բաժնում։ Տվյալների արխիվները տարբերակվում են git-ում և հրապարակվում նաև GitHub Releases-ում. անտեսվում են միայն կառուցման ժամանակավոր ֆայլերն ու թողարկման նախապատրաստման արխիվները։
 
 ## Հարցումների օրինակներ
 

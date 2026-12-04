@@ -14,6 +14,7 @@ ZSTD_PATH = DATA_DIR / "arm_tax_stats.duckdb.zst"
 PARQUET_DIR = DATA_DIR / "parquet"
 RELEASE_DIR = DATA_DIR / "release"
 PARQUET_ZIP_PATH = RELEASE_DIR / "arm_tax_stats-parquet.zip"
+RAW_ZIP_PATH = RELEASE_DIR / "arm_tax_stats-raw.zip"
 
 BASE_URL = "https://src.am"
 SECTION_ID = 127

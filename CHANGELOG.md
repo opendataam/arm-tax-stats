@@ -11,7 +11,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Portable Parquet snapshots of every DuckDB table and view, with schemas, row counts, sizes and SHA-256 checksums in `data/parquet/manifest.json`, plus a redistributable ZIP package.
 - ZStandard-compressed DuckDB artifacts, safe decompression and exact round-trip verification.
 - `make snapshot` and `make decompress` commands, integrated into the full pipeline and trilingual documentation.
-- GitHub Release data snapshots with the compressed DuckDB, Parquet ZIP and `SHA256SUMS`.
+- GitHub Release data snapshots with the compressed DuckDB, Parquet ZIP, raw-source ZIP and `SHA256SUMS`.
+
+### Changed
+
+- Raw source files, working DuckDB, compressed DuckDB and individual Parquet files are now tracked directly in git; only temporary build files and release-staging archives remain ignored.
 
 ## [0.1.0]
 

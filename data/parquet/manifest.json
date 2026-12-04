@@ -1,0 +1,1601 @@
+{
+  "format_version": 1,
+  "created_at": "2026-12-04T06:40:01.085912+00:00",
+  "source_database": {
+    "file": "arm_tax_stats.duckdb",
+    "size_bytes": 96743424,
+    "sha256": "cda5fea6375574a74c74674b20a68fc65408980bf4d7304cb9e717d36dc783f6"
+  },
+  "compressed_database": {
+    "file": "arm_tax_stats.duckdb.zst",
+    "compression": "ZStandard",
+    "level": 19,
+    "size_bytes": 15281426,
+    "sha256": "c3023093dc36a8f17c0ca17d2caccfcdb2ad48df2e9c2cc3b18441e4c67b346e"
+  },
+  "parquet_compression": "ZStandard",
+  "verification": "Exact two-way EXCEPT ALL comparison for every table and view",
+  "compression_ratio": 6.331,
+  "objects": [
+    {
+      "name": "dim_indicator",
+      "kind": "table",
+      "file": "dim_indicator.parquet",
+      "rows": 132,
+      "columns": [
+        {
+          "name": "indicator_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "series_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indicator_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "label_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "label_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "label_ru",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 12524,
+      "sha256": "a1da9da32670534a4c202d15cc547b392d9e1bdd27fef4aa541e1126be532f58",
+      "verified": true
+    },
+    {
+      "name": "dim_indicator_alias",
+      "kind": "table",
+      "file": "dim_indicator_alias.parquet",
+      "rows": 3601,
+      "columns": [
+        {
+          "name": "indicator_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "raw_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "raw_label",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 10114,
+      "sha256": "714f43434cf67fdc14509a0846a49342afedd0be928ea38c7826a93b7ecb5341",
+      "verified": true
+    },
+    {
+      "name": "dim_legal_act",
+      "kind": "table",
+      "file": "dim_legal_act.parquet",
+      "rows": 44,
+      "columns": [
+        {
+          "name": "act_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_ru",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 7227,
+      "sha256": "d7d06ed7ba6ae6f15784a01fc0f525a5aaaf77415254b81197be75ef2bf0c235",
+      "verified": true
+    },
+    {
+      "name": "dim_table",
+      "kind": "table",
+      "file": "dim_table.parquet",
+      "rows": 4,
+      "columns": [
+        {
+          "name": "table_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 2123,
+      "sha256": "42da2f6e7743697a98738496822e36a8c5902562327bcdc52abad46309d56832",
+      "verified": true
+    },
+    {
+      "name": "dim_unit",
+      "kind": "table",
+      "file": "dim_unit.parquet",
+      "rows": 4,
+      "columns": [
+        {
+          "name": "unit_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value_kind",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 1084,
+      "sha256": "a4809cb0be53b5e1c18077756782c079263095ddbd5aa496446b8028323ba4b7",
+      "verified": true
+    },
+    {
+      "name": "inspection_appeal",
+      "kind": "table",
+      "file": "inspection_appeal.parquet",
+      "rows": 9446,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "appeal_code",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 22462,
+      "sha256": "f53c71cf5982c4e2be2eba9439d3a7e4d8aa79e83615e15ebf1734d2ee8b9106",
+      "verified": true
+    },
+    {
+      "name": "inspection_event",
+      "kind": "table",
+      "file": "inspection_event.parquet",
+      "rows": 172773,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "serial_no",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "row_kind",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "taxpayer_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "legal_form_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "legal_form_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "legal_form_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "taxpayer_tin",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_type_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_type_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "reported_quantity",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "start_date",
+          "type": "DATE"
+        },
+        {
+          "name": "end_date",
+          "type": "DATE"
+        },
+        {
+          "name": "start_raw",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "end_raw",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "basis_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "legal_norms_raw",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "appeal_raw",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 3223509,
+      "sha256": "ae412058453304bfc0f6f65c645e8da8327c0e5075dc7120cf2d1cc90c015816",
+      "verified": true
+    },
+    {
+      "name": "inspection_legal_norm",
+      "kind": "table",
+      "file": "inspection_legal_norm.parquet",
+      "rows": 198094,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "norm_seq",
+          "type": "INTEGER"
+        },
+        {
+          "name": "norm_raw",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "act_code",
+          "type": "INTEGER"
+        }
+      ],
+      "size_bytes": 402736,
+      "sha256": "0578eeb68f8eff3741c0328b7df83c666a80ed9d132b3bebfb05bedab81faaa2",
+      "verified": true
+    },
+    {
+      "name": "meta_document",
+      "kind": "table",
+      "file": "meta_document.parquet",
+      "rows": 114,
+      "columns": [
+        {
+          "name": "document_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "group_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "type_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "title_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "desc_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "desc_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "desc_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        }
+      ],
+      "size_bytes": 7181,
+      "sha256": "505391fe4c7b5ab262d6e6787016eef7ca8d0adf261acb683c7b3ff7eb99786e",
+      "verified": true
+    },
+    {
+      "name": "meta_file",
+      "kind": "table",
+      "file": "meta_file.parquet",
+      "rows": 114,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "document_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "source_lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "original_filename",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ext",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "family",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "publication_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "reference_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "reference_month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "is_current",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "size_bytes",
+          "type": "BIGINT"
+        },
+        {
+          "name": "sha256",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "downloaded_at",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "local_path",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 11497,
+      "sha256": "1fa6451a6f4e652fe85baaf11d69f6fe73d77cc286c5957958ada8369c183bdc",
+      "verified": true
+    },
+    {
+      "name": "meta_group",
+      "kind": "table",
+      "file": "meta_group.parquet",
+      "rows": 10,
+      "columns": [
+        {
+          "name": "group_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "type_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "publication_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "is_archive",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        }
+      ],
+      "size_bytes": 1207,
+      "sha256": "0dc36bace3b6c8af08e1b5606070635219830c54ff5ff1cfea1b40e22994d6d6",
+      "verified": true
+    },
+    {
+      "name": "meta_language",
+      "kind": "table",
+      "file": "meta_language.parquet",
+      "rows": 3,
+      "columns": [
+        {
+          "name": "lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "site_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_native",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 705,
+      "sha256": "08f646d3a2f99c20c02025985b8cc8236d26c9c78c399fdaabb42892ed56ad6c",
+      "verified": true
+    },
+    {
+      "name": "meta_page",
+      "kind": "table",
+      "file": "meta_page.parquet",
+      "rows": 3,
+      "columns": [
+        {
+          "name": "lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "section_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fetched_at",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "sha256",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 1490,
+      "sha256": "1a4cc4b820a7a0ac1b4bfc7d1559cad11fb63ecec5d86cfb53d50b4acbce1562",
+      "verified": true
+    },
+    {
+      "name": "meta_sheet",
+      "kind": "table",
+      "file": "meta_sheet.parquet",
+      "rows": 324,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "sheet_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_rows",
+          "type": "INTEGER"
+        },
+        {
+          "name": "n_cells",
+          "type": "INTEGER"
+        },
+        {
+          "name": "numeric_cells",
+          "type": "INTEGER"
+        },
+        {
+          "name": "parsed_rows",
+          "type": "INTEGER"
+        },
+        {
+          "name": "target_table",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parse_status",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 7411,
+      "sha256": "a578957655d9d405be270a928c29440e901fe217e1f7d9e7f88890051a3c9155",
+      "verified": true
+    },
+    {
+      "name": "meta_type",
+      "kind": "table",
+      "file": "meta_type.parquet",
+      "rows": 2,
+      "columns": [
+        {
+          "name": "type_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "sequence",
+          "type": "INTEGER"
+        },
+        {
+          "name": "title_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_ru",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 1642,
+      "sha256": "fbdb52f9d796d7becc904667755ad81c2ee43a8827b6656531af4332a72df2f6",
+      "verified": true
+    },
+    {
+      "name": "qc_revenue_structure_total",
+      "kind": "table",
+      "file": "qc_revenue_structure_total.parquet",
+      "rows": 2,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "period_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "period_start_month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "period_end_month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "share_sum",
+          "type": "DOUBLE"
+        }
+      ],
+      "size_bytes": 938,
+      "sha256": "48f987b16a4147a59c6a755a6a59e33cd1435734606839b27c15e1049c8b4ff2",
+      "verified": true
+    },
+    {
+      "name": "qc_revenue_ytd_difference",
+      "kind": "table",
+      "file": "qc_revenue_ytd_difference.parquet",
+      "rows": 256,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "indicator_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "period_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "period_end_month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "unit_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ytd_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "month_sum",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "difference",
+          "type": "DOUBLE"
+        }
+      ],
+      "size_bytes": 5770,
+      "sha256": "4d00a1c2a236ecd41998fbf91a7c3d57f785e2ebfa356ad1c4b9cec501026667",
+      "verified": true
+    },
+    {
+      "name": "qc_summary",
+      "kind": "table",
+      "file": "qc_summary.parquet",
+      "rows": 17,
+      "columns": [
+        {
+          "name": "check_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "details",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 1283,
+      "sha256": "25b86b9ca69d5a50b9f6975fc4a5edb823892a9c2bc44ed68ee6c0d72b26883e",
+      "verified": true
+    },
+    {
+      "name": "qc_unmapped_numeric_cell",
+      "kind": "table",
+      "file": "qc_unmapped_numeric_cell.parquet",
+      "rows": 3,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "col_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "reason",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 1069,
+      "sha256": "a9585dbc8894c8ceef6469ed9b44fee0ba22868ade5804484e64fbb6527db938",
+      "verified": true
+    },
+    {
+      "name": "raw_xlsx_cell",
+      "kind": "table",
+      "file": "raw_xlsx_cell.parquet",
+      "rows": 1657296,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "col_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "cell_ref",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cell_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value_text",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value_number",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "value_bool",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "formula",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 8126540,
+      "sha256": "51c6d2f47f31ba2eae443ba1d3cd6d9f0a1eeca8ba6cd00425cac0ec6f50cb62",
+      "verified": true
+    },
+    {
+      "name": "revenue_observation",
+      "kind": "table",
+      "file": "revenue_observation.parquet",
+      "rows": 38381,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "col_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "table_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indicator_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "period_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "period_start_month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "period_end_month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "period_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "measure",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "source_header_hy",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 141735,
+      "sha256": "f512acb7199e9984e122fedf64a530708921a3c224d434d8c9c7b15818d87174",
+      "verified": true
+    },
+    {
+      "name": "source_note",
+      "kind": "table",
+      "file": "source_note.parquet",
+      "rows": 5301,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "col_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "note_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "note_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "note_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "note_ru",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 38486,
+      "sha256": "7623a3c4280e88fb91d9ff1e0d1b14d4fc89ec811d4db374631bde0c2f140275",
+      "verified": true
+    },
+    {
+      "name": "translation",
+      "kind": "table",
+      "file": "translation.parquet",
+      "rows": 842,
+      "columns": [
+        {
+          "name": "text_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "method",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "reviewed",
+          "type": "BOOLEAN"
+        }
+      ],
+      "size_bytes": 44562,
+      "sha256": "a3ed8c1b59aeb1d2c373b3e23d99963296c8436a84026b309e11fadec1c4b4b8",
+      "verified": true
+    },
+    {
+      "name": "v_inspection_event",
+      "kind": "view",
+      "file": "v_inspection_event.parquet",
+      "rows": 172773,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "document_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "reference_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "sheet_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "serial_no",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "row_kind",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "taxpayer_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "taxpayer_tin",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "legal_form_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "legal_form_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "legal_form_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_type_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_type_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_type_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_type_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "reported_quantity",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "start_date",
+          "type": "DATE"
+        },
+        {
+          "name": "end_date",
+          "type": "DATE"
+        },
+        {
+          "name": "start_raw",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "end_raw",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "basis_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "legal_norms_raw",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "appeal_raw",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 3256267,
+      "sha256": "0fbd4fbeef7b6510e84d63ed30d9a7a8c948570f3027bd7602a068f47d8ef594",
+      "verified": true
+    },
+    {
+      "name": "v_inspection_legal_norm",
+      "kind": "view",
+      "file": "v_inspection_legal_norm.parquet",
+      "rows": 198094,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "reference_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "norm_seq",
+          "type": "INTEGER"
+        },
+        {
+          "name": "norm_raw",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "act_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "legal_act_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "legal_act_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "legal_act_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "taxpayer_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "taxpayer_tin",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_type_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "start_date",
+          "type": "DATE"
+        },
+        {
+          "name": "end_date",
+          "type": "DATE"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 2185183,
+      "sha256": "a988c225cd2524fbb12e1575410f30acf3820eb5c997e3acc4a48ac229c1398d",
+      "verified": true
+    },
+    {
+      "name": "v_revenue_latest",
+      "kind": "view",
+      "file": "v_revenue_latest.parquet",
+      "rows": 6398,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "document_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "publication_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "publication_reference_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "publication_reference_month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "is_current",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "table_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table_name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table_name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "series_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indicator_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indicator_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indicator_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indicator_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indicator_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "period_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "period_start_month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "period_end_month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "period_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "period_start_date",
+          "type": "DATE"
+        },
+        {
+          "name": "period_end_date",
+          "type": "DATE"
+        },
+        {
+          "name": "measure",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "source_header_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "sheet_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "col_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "cell_ref",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "document_title_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "document_title_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "document_title_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 172774,
+      "sha256": "ff11842e8107a9abfaeaf7257f64afe95142e498f46ae8e8419e4d8f86b406cf",
+      "verified": true
+    },
+    {
+      "name": "v_revenue_observation",
+      "kind": "view",
+      "file": "v_revenue_observation.parquet",
+      "rows": 38381,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "document_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "publication_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "publication_reference_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "publication_reference_month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "is_current",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "table_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table_name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table_name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "series_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indicator_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indicator_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indicator_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indicator_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indicator_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "period_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "period_start_month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "period_end_month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "period_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "period_start_date",
+          "type": "DATE"
+        },
+        {
+          "name": "period_end_date",
+          "type": "DATE"
+        },
+        {
+          "name": "measure",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "source_header_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "sheet_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "col_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "cell_ref",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "document_title_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "document_title_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "document_title_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 215161,
+      "sha256": "4ead4261a83a882140e13bc04a366eb63ea9bdf3b47a79b275d1797bdfddc902",
+      "verified": true
+    },
+    {
+      "name": "v_sources",
+      "kind": "view",
+      "file": "v_sources.parquet",
+      "rows": 114,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "document_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "family",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "publication_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "reference_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "reference_month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "is_current",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "source_lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "original_filename",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ext",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "size_bytes",
+          "type": "BIGINT"
+        },
+        {
+          "name": "sha256",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "local_path",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "n_sheets",
+          "type": "BIGINT"
+        },
+        {
+          "name": "n_cells",
+          "type": "HUGEINT"
+        }
+      ],
+      "size_bytes": 16345,
+      "sha256": "49e30202255211506cdb4c33a8acf89a0dab54ccc1ae1b83915311ae81daf3c7",
+      "verified": true
+    }
+  ]
+}

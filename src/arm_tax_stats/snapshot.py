@@ -108,6 +108,25 @@ def package_parquet() -> dict:
             "sha256": sha256_file(config.PARQUET_ZIP_PATH)}
 
 
+def package_raw() -> dict:
+    config.RELEASE_DIR.mkdir(parents=True, exist_ok=True)
+    paths = sorted(path for base in (config.RAW_DIR, config.CATALOG_DIR) for path in base.rglob("*") if path.is_file())
+    if not paths:
+        raise FileNotFoundError("Raw source files are missing; run make catalog and make fetch first")
+    temporary = config.RAW_ZIP_PATH.with_name(config.RAW_ZIP_PATH.name + ".tmp")
+    temporary.unlink(missing_ok=True)
+    with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for path in paths:
+            compression = zipfile.ZIP_STORED if path.suffix == ".xlsx" else zipfile.ZIP_DEFLATED
+            archive.write(path, f"data/{path.relative_to(config.DATA_DIR)}", compress_type=compression)
+    with zipfile.ZipFile(temporary) as archive:
+        if archive.testzip() is not None or len(archive.namelist()) != len(paths):
+            raise ValueError("Raw source ZIP validation failed")
+    temporary.replace(config.RAW_ZIP_PATH)
+    return {"file": config.RAW_ZIP_PATH.name, "size_bytes": config.RAW_ZIP_PATH.stat().st_size,
+            "sha256": sha256_file(config.RAW_ZIP_PATH), "files": len(paths)}
+
+
 def create_snapshot() -> dict:
     source = config.DUCKDB_PATH
     if not source.exists():
@@ -139,7 +158,9 @@ def create_snapshot() -> dict:
     replace_directory(building, config.PARQUET_DIR)
     compressed_path.replace(config.ZSTD_PATH)
     package = package_parquet()
+    raw_package = package_raw()
     log.info("Parquet ZIP: %s (%d bytes)", config.PARQUET_ZIP_PATH, package["size_bytes"])
+    log.info("Raw ZIP: %s (%d bytes)", config.RAW_ZIP_PATH, raw_package["size_bytes"])
     log.info("Snapshot complete: %d objects; DuckDB %d -> %d bytes (%.2fx)", len(records), source.stat().st_size,
              compressed["size_bytes"], manifest["compression_ratio"])
     return manifest

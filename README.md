@@ -48,11 +48,12 @@ This produces:
 - `data/parquet/<object>.parquet` — every table and view as a separate Parquet file, using Parquet's ZStandard compression;
 - `data/parquet/manifest.json` — object names, schemas, row counts, file sizes and SHA-256 checksums, plus the source/compressed DuckDB metadata and compression ratio;
 - `data/arm_tax_stats.duckdb.zst` — the complete DuckDB file compressed with ZStandard level 19;
-- `data/release/arm_tax_stats-parquet.zip` — all 28 Parquet files and the manifest in one download package.
+- `data/release/arm_tax_stats-parquet.zip` — all 28 Parquet files and the manifest in one download package;
+- `data/release/arm_tax_stats-raw.zip` — all original XLSX/HTML/API files and source catalogues for a complete rebuild.
 
 Ready-made snapshots are published in [GitHub Releases](https://github.com/opendataam/arm-tax-stats/releases).
 
-The exporter verifies every Parquet object with an exact two-way `EXCEPT ALL` comparison and decompresses the `.zst` stream to compare its SHA-256 with the original DuckDB. These generated artifacts are not versioned in git.
+The exporter verifies every Parquet object with an exact two-way `EXCEPT ALL` comparison and decompresses the `.zst` stream to compare its SHA-256 with the original DuckDB. These data artifacts are tracked in git and mirrored in GitHub Releases; only temporary build files and release-staging archives are ignored.
 
 Read Parquet directly with DuckDB or other Arrow-compatible tools:
 
@@ -163,10 +164,10 @@ make notebook
 ├── data/
 │   ├── catalog/                source manifests (suitable for git)
 │   ├── translations/           translation memory and terminology overrides
-│   ├── raw/                    collected source snapshot (not versioned)
-│   ├── arm_tax_stats.duckdb    working database (not versioned)
-│   ├── arm_tax_stats.duckdb.zst ZStandard snapshot (not versioned)
-│   └── parquet/                per-object Parquet files + manifest (not versioned)
+│   ├── raw/                    collected source snapshot (tracked in git)
+│   ├── arm_tax_stats.duckdb    working database (tracked in git)
+│   ├── arm_tax_stats.duckdb.zst ZStandard snapshot (tracked in git)
+│   └── parquet/                per-object Parquet files + manifest (tracked in git)
 └── docs/
     ├── en/, hy/, ru/           localized documentation, inventories and examples.ipynb
     └── data_dictionary.md      generated table and column reference

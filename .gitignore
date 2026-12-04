@@ -10,13 +10,11 @@ __pycache__/
 .env.*
 !.env.example
 
-data/raw/
-data/*.duckdb
 data/*.duckdb.wal
 data/*.building.duckdb
 data/*.decompressing.duckdb
-data/*.duckdb.zst*
-data/parquet/
+data/*.duckdb.zst.tmp
+data/*.duckdb.zst.building*
 data/parquet.building/
 data/parquet.previous/
 data/export/

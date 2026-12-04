@@ -48,11 +48,12 @@ make snapshot
 - `data/parquet/<объект>.parquet` — отдельный Parquet-файл для каждой таблицы и представления, также со сжатием ZStandard;
 - `data/parquet/manifest.json` — имена объектов, схемы, число строк, размеры и SHA-256 файлов, метаданные исходной и сжатой DuckDB и коэффициент сжатия;
 - `data/arm_tax_stats.duckdb.zst` — полная DuckDB, сжатая ZStandard с уровнем 19;
-- `data/release/arm_tax_stats-parquet.zip` — все 28 Parquet-файлов и манифест в одном пакете для скачивания.
+- `data/release/arm_tax_stats-parquet.zip` — все 28 Parquet-файлов и манифест в одном пакете для скачивания;
+- `data/release/arm_tax_stats-raw.zip` — все исходные XLSX/HTML/API-файлы и каталоги для полной пересборки.
 
 Готовые слепки опубликованы в [GitHub Releases](https://github.com/opendataam/arm-tax-stats/releases).
 
-Экспортер проверяет каждый Parquet-объект точным сравнением `EXCEPT ALL` в обе стороны, а `.zst` — потоковой распаковкой и сравнением SHA-256 с исходной DuckDB. Сгенерированные артефакты не версионируются в git.
+Экспортер проверяет каждый Parquet-объект точным сравнением `EXCEPT ALL` в обе стороны, а `.zst` — потоковой распаковкой и сравнением SHA-256 с исходной DuckDB. Сами данные версионируются в git и зеркалируются в GitHub Releases; игнорируются только временные файлы сборки и подготовки релизов.
 
 Чтение Parquet напрямую из DuckDB и других Arrow-совместимых инструментов:
 
@@ -163,10 +164,10 @@ make notebook
 ├── data/
 │   ├── catalog/                манифесты источников (для git)
 │   ├── translations/           память переводов и ручная терминология
-│   ├── raw/                    снимок источников (не версионируется)
-│   ├── arm_tax_stats.duckdb    рабочая база (не версионируется)
-│   ├── arm_tax_stats.duckdb.zst ZStandard-слепок (не версионируется)
-│   └── parquet/                Parquet-файлы и манифест (не версионируются)
+│   ├── raw/                    снимок источников (в git)
+│   ├── arm_tax_stats.duckdb    рабочая база (в git)
+│   ├── arm_tax_stats.duckdb.zst ZStandard-слепок (в git)
+│   └── parquet/                Parquet-файлы и манифест (в git)
 └── docs/
     ├── en/, hy/, ru/           документация, инвентари и examples.ipynb на трёх языках
     └── data_dictionary.md      автоматический справочник таблиц и колонок
