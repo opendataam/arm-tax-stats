@@ -53,7 +53,7 @@ make snapshot
 
 Готовые слепки опубликованы в [GitHub Releases](https://github.com/opendataam/arm-tax-stats/releases).
 
-Экспортер проверяет каждый Parquet-объект точным сравнением `EXCEPT ALL` в обе стороны, а `.zst` — потоковой распаковкой и сравнением SHA-256 с исходной DuckDB. Сами данные версионируются в git и зеркалируются в GitHub Releases; игнорируются только временные файлы сборки и подготовки релизов.
+Экспортер проверяет каждый Parquet-объект точным сравнением `EXCEPT ALL` в обе стороны, а `.zst` — потоковой распаковкой и сравнением SHA-256 с исходной DuckDB. Исходники, Parquet и сжатая `.duckdb.zst` версионируются в git и зеркалируются в GitHub Releases. Несжатая рабочая DuckDB, временные файлы сборки и подготовки релизов игнорируются.
 
 Чтение Parquet напрямую из DuckDB и других Arrow-совместимых инструментов:
 
@@ -165,7 +165,7 @@ make notebook
 │   ├── catalog/                манифесты источников (для git)
 │   ├── translations/           память переводов и ручная терминология
 │   ├── raw/                    снимок источников (в git)
-│   ├── arm_tax_stats.duckdb    рабочая база (в git)
+│   ├── arm_tax_stats.duckdb    рабочая база (локально, вне git)
 │   ├── arm_tax_stats.duckdb.zst ZStandard-слепок (в git)
 │   └── parquet/                Parquet-файлы и манифест (в git)
 └── docs/

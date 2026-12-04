@@ -62,7 +62,7 @@ To query Russian labels, select `indicator_ru`, `unit_ru`, `legal_act_ru`, etc.;
 SELECT * FROM read_parquet('data/parquet/v_revenue_latest.parquet') LIMIT 10;
 ```
 
-To restore the working database, run `make clean && make decompress`. Decompression refuses to overwrite an existing file. The Parquet set is also packaged as `data/release/arm_tax_stats-parquet.zip`; ready-made artifacts are published in [GitHub Releases](https://github.com/opendataam/arm-tax-stats/releases). Data artifacts are tracked in git and mirrored in GitHub Releases; only temporary build files and release-staging archives are ignored.
+To restore the working database, run `make clean && make decompress`. Decompression refuses to overwrite an existing file. The Parquet set is also packaged as `data/release/arm_tax_stats-parquet.zip`; ready-made artifacts are published in [GitHub Releases](https://github.com/opendataam/arm-tax-stats/releases). Raw sources, Parquet files and the compressed `.duckdb.zst` are tracked in git and mirrored in GitHub Releases. The uncompressed working DuckDB, temporary build files and release-staging archives are ignored.
 
 ## Example queries
 

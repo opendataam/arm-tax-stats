@@ -17,7 +17,7 @@ make notebook
 make snapshot
 ```
 
-`make all` runs the same sequence after installation. The raw snapshot and processed data artifacts are tracked in git, while GitHub Releases also provides downloadable archives. Only temporary build files and release-staging outputs are ignored.
+`make all` runs the same sequence after installation. Raw sources, Parquet files and compressed DuckDB are tracked in git, while GitHub Releases also provides downloadable archives. The uncompressed working DuckDB, temporary build files and release-staging outputs are ignored.
 
 ## Updating translations
 

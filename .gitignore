@@ -10,6 +10,7 @@ __pycache__/
 .env.*
 !.env.example
 
+data/*.duckdb
 data/*.duckdb.wal
 data/*.building.duckdb
 data/*.decompressing.duckdb
