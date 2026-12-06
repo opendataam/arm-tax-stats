@@ -123,7 +123,7 @@ Trilingual indicators. indicator_id identifies a code/label variant; series_id l
 | column | type | description |
 |---|---|---|
 | `indicator_id` | VARCHAR |  |
-| `series_id` | VARCHAR | Stable time-series key based on the logical table and canonical Armenian label. |
+| `series_id` | VARCHAR | Stable time-series key based on the logical table, immediate parent label when applicable and canonical Armenian label. |
 | `table_id` | VARCHAR |  |
 | `indicator_code` | VARCHAR |  |
 | `label_hy` | VARCHAR |  |
@@ -143,12 +143,13 @@ Every original indicator spelling and code with its source row.
 | `raw_code` | VARCHAR |  |
 | `raw_label` | VARCHAR |  |
 
-### `dim_legal_act` (table, 44 rows)
+### `dim_legal_act` (table, 347 rows)
 
-Legal act codebook supplied in the annual inspection workbooks.
+Legal act codebooks supplied in each annual inspection workbook.
 
 | column | type | description |
 |---|---|---|
+| `file_id` | VARCHAR |  |
 | `act_code` | INTEGER |  |
 | `name_hy` | VARCHAR |  |
 | `name_en` | VARCHAR |  |
@@ -182,7 +183,7 @@ Units of measure. Values are stored as published, without scaling.
 
 ### `raw_xlsx_cell` (table, 1,657,296 rows)
 
-Lossless dump of every non-empty XLSX cell, including formulas and source coordinates.
+Lossless dump of every non-empty XLSX cell, including formula definitions, shared-formula relationships and source coordinates.
 
 | column | type | description |
 |---|---|---|
@@ -196,6 +197,9 @@ Lossless dump of every non-empty XLSX cell, including formulas and source coordi
 | `value_number` | DOUBLE |  |
 | `value_bool` | BOOLEAN |  |
 | `formula` | VARCHAR |  |
+| `formula_type` | VARCHAR | standard for an explicit formula, shared for a shared-formula master or follower. |
+| `formula_ref` | VARCHAR | Cell range declared by a shared-formula master. |
+| `formula_shared_index` | VARCHAR | OOXML shared-formula index linking followers to a master on the same sheet. |
 
 ## Revenue observations
 
@@ -337,7 +341,7 @@ Published year-to-date values differing from the sum of monthly values by more t
 | `month_sum` | DOUBLE |  |
 | `difference` | DOUBLE |  |
 
-### `qc_summary` (table, 17 rows)
+### `qc_summary` (table, 19 rows)
 
 Data quality checks executed during every build.
 
@@ -418,7 +422,7 @@ Legal norms cited in inspection reports with the trilingual legal-act codebook.
 | `end_date` | DATE |  |
 | `source_url` | VARCHAR |  |
 
-### `v_revenue_latest` (view, 6,398 rows)
+### `v_revenue_latest` (view, 7,007 rows)
 
 One latest published value per logical indicator series, period, measure and unit; removes repeated monthly editions.
 

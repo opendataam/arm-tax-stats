@@ -21,6 +21,9 @@ class Cell:
     value: object
     formula: str | None = None
     cell_type: str | None = None
+    formula_type: str | None = None
+    formula_ref: str | None = None
+    formula_shared_index: str | None = None
 
     @property
     def ref(self) -> str:
@@ -102,6 +105,9 @@ class Workbook:
         value_node = node.find(MAIN + "v")
         formula_node = node.find(MAIN + "f")
         formula = formula_node.text if formula_node is not None and formula_node.text else None
+        formula_type = (formula_node.get("t") or "standard") if formula_node is not None else None
+        formula_ref = formula_node.get("ref") if formula_node is not None else None
+        formula_shared_index = formula_node.get("si") if formula_node is not None else None
         if cell_type == "s" and value_node is not None:
             value = self.shared_strings[int(value_node.text)]
         elif cell_type == "inlineStr":
@@ -113,7 +119,8 @@ class Workbook:
             value = bool(int(value_node.text)) if value_node is not None else None
         else:
             value = float(value_node.text) if value_node is not None and value_node.text not in (None, "") else None
-        if value is None and not formula:
+        if value is None and formula_node is None:
             return None
         match = CELL_REF.match(node.get("r"))
-        return Cell(int(match.group(2)), col_to_index(match.group(1)), value, formula, cell_type)
+        return Cell(int(match.group(2)), col_to_index(match.group(1)), value, formula, cell_type,
+                    formula_type, formula_ref, formula_shared_index)

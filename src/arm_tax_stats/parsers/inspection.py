@@ -128,7 +128,7 @@ def parse_code_sheet(rows, file, sheet) -> dict:
             if has_armenian(name):
                 result["notes"].append({"row_num": row_num, "col_num": 2, "note_type": "header", "note_hy": name})
             continue
-        result["legal_acts"].append({"act_code": int(code), "name_hy": name})
+        result["legal_acts"].append({"file_id": file["file_id"], "act_code": int(code), "name_hy": name})
     if not result["legal_acts"]:
         raise ValueError(f"No legal act codes found in {file['file_id']} / {sheet['name']}")
     return result

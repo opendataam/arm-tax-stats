@@ -298,7 +298,7 @@ def build_notebook(lang: str):
     cells.append(nbformat.v4.new_markdown_cell(text["monthly"]))
     cells.append(nbformat.v4.new_code_cell(code("""
         monthly = query(f'''
-            SELECT period_start_month,
+            SELECT period_end_month,
                    max(value) FILTER (WHERE period_type = 'month') AS monthly_value,
                    max(value) FILTER (WHERE period_type = 'ytd') AS ytd_value,
                    {UNIT} AS unit
@@ -306,14 +306,14 @@ def build_notebook(lang: str):
             WHERE table_id = 'revenues' AND indicator_hy = ?
               AND period_year = 2025 AND measure = 'amount'
               AND period_type IN ('month', 'ytd')
-            GROUP BY period_start_month, {UNIT}
-            ORDER BY period_start_month
+            GROUP BY period_end_month, {UNIT}
+            ORDER BY period_end_month
         ''', [TOTAL_HY])
         monthly
     """)))
     cells.append(nbformat.v4.new_code_cell(code("""
         fig, ax = plt.subplots()
-        ax.bar(monthly["period_start_month"], monthly["monthly_value"] / 1_000)
+        ax.bar(monthly["period_end_month"], monthly["monthly_value"] / 1_000)
         ax.set_xticks(range(1, 13))
         ax.set_title(PLOT["monthly_title"])
         ax.set_xlabel(PLOT["monthly_x"])
@@ -449,7 +449,8 @@ def build_notebook(lang: str):
             WHERE document_id = 984 AND sheet_index = 1 AND row_num = 8 AND col_num = 19
         ''')
         raw_cell = query('''
-            SELECT file_id, sheet_index, cell_ref, cell_type, value_number, formula
+            SELECT file_id, sheet_index, cell_ref, cell_type, value_number, formula,
+                   formula_type, formula_ref, formula_shared_index
             FROM raw_xlsx_cell
             WHERE file_id = '984_hy' AND sheet_index = 1 AND row_num = 8 AND col_num = 19
         ''')

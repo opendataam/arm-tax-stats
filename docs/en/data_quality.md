@@ -17,7 +17,7 @@ The remaining warnings are preserved source characteristics, not build errors:
 | result | count |
 |---|---|
 | rows with `start_date > end_date` | 61 |
-| legal-norm references absent from the supplied codebook | 172 |
+| legal-norm references absent from the same-file codebook | 183 |
 | norm items without a safely resolvable act code | 26 |
 | published YTD/month-sum differences above 0.01 source units, including repeated editions | 256 |
 | structure sheet-periods differing from 1 by more than 0.001 | 2 |
@@ -29,11 +29,13 @@ The remaining warnings are preserved source characteristics, not build errors:
 |---|---|
 | source files and raw cells | non-empty input and normalized output |
 | sheet cell counts | every raw cell is accounted for by `meta_sheet` |
+| shared-formula links | every shared-formula group resolves to a master definition |
 | unparsed sheets | every workbook sheet has a recognized target |
 | revenue periods | valid month ranges and period types |
+| revenue series uniqueness | one source cell per same-publication series, period, measure and unit |
 | revenue YTD and structure arithmetic | published year-to-date versus monthly sums; shares versus 1, with detail tables |
 | inspection event types/taxpayers/dates | unresolved categories, missing filled-down names and invalid dates |
-| legal norm/act references | norms without a leading act code and codes absent from the codebook |
+| legal norm/act references | norms without a leading act code and codes absent from the same-file codebook |
 | unmapped numeric cells | zero-only artifacts outside period columns; non-zero values stop the build |
 | translation coverage | missing English/Russian labels in dimensions, documents and notes |
 

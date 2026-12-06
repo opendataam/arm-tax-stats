@@ -65,7 +65,8 @@ def raw_record(file_id: str, sheet_index: int, cell) -> dict:
             "value_text": cell.value if isinstance(cell.value, str) else None,
             "value_number": float(cell.value) if is_number else None,
             "value_bool": cell.value if isinstance(cell.value, bool) else None,
-            "formula": cell.formula}
+            "formula": cell.formula, "formula_type": cell.formula_type, "formula_ref": cell.formula_ref,
+            "formula_shared_index": cell.formula_shared_index}
 
 
 def process_file(connection, file: dict, translations, dimensions) -> None:
@@ -105,7 +106,7 @@ def process_file(connection, file: dict, translations, dimensions) -> None:
             for record in result["indicators"]:
                 dimensions["indicators"][record["indicator_id"]] = record
             for record in result["legal_acts"]:
-                dimensions["legal_acts"][record["act_code"]] = record
+                dimensions["legal_acts"][(record["file_id"], record["act_code"])] = record
             insert(connection, "dim_indicator_alias", result["aliases"])
             insert(connection, "revenue_observation", result["observations"])
             notes = []

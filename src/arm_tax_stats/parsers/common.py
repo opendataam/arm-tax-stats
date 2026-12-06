@@ -66,12 +66,15 @@ def label_key(value) -> str:
     return re.sub(r"[\s\-‑–—`’'\"«»„“(),.:;]+", "", text)
 
 
-def make_indicator(table_id: str, code, label) -> dict:
+def make_indicator(table_id: str, code, label, parent_label=None) -> dict:
     code = code_text(code)
     label_hy = canonical_label(label)
+    series_id = stable_id(table_id, label_key(label_hy)) if parent_label is None else stable_id(
+        table_id, label_key(parent_label), label_key(label_hy)
+    )
     return {
         "indicator_id": stable_id(table_id, code or "", label_key(label_hy)),
-        "series_id": stable_id(table_id, label_key(label_hy)),
+        "series_id": series_id,
         "table_id": table_id,
         "indicator_code": code,
         "label_hy": label_hy,

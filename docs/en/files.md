@@ -39,7 +39,7 @@ Chart captions and explanatory text are retained in `source_note`; chart images 
 
 ### Indicators and editions
 
-`dim_indicator` distinguishes code/label variants. `series_id` is based on the logical table and canonical Armenian label, so footnote markers and code-layout changes do not unnecessarily split a time series. `dim_indicator_alias` preserves every original spelling and source row.
+`dim_indicator` distinguishes code/label variants. `series_id` is based on the logical table, the immediate parent's canonical Armenian label for child rows and the indicator's canonical Armenian label, so footnote markers and code-layout changes do not unnecessarily split a time series while identical labels under different parents remain distinct. `dim_indicator_alias` preserves every original spelling and source row.
 
 Monthly workbooks repeat previous months and the previous annual value. Some forms also contain zero placeholders for future year-to-date columns; they remain source observations but are excluded from YTD arithmetic checks beyond the publication month. `v_revenue_observation` keeps all editions. `v_revenue_latest` selects the latest publication per series, period, measure and unit.
 

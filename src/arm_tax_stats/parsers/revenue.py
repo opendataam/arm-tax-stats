@@ -115,13 +115,19 @@ def parse_indicator_table(rows, file, sheet, header_row: int) -> dict:
             raise ValueError(f"Unknown period header {text!r} at {file['file_id']} / {sheet['name']} / column {col}")
 
     data_rows = set()
+    parent_labels = {}
     for row_num in sorted(rows):
         if row_num <= header_row + 2:
             continue
         row = rows[row_num]
         if not valid_indicator_code(row.get(1)) or not clean_text(row.get(2)):
             continue
-        indicator = make_indicator(table_id, row.get(1), row.get(2))
+        code = code_text(row.get(1))
+        depth = len(code.split("."))
+        parent_label = parent_labels.get(depth - 1)
+        indicator = make_indicator(table_id, code, row.get(2), parent_label)
+        parent_labels[depth] = row.get(2)
+        parent_labels = {level: label for level, label in parent_labels.items() if level <= depth}
         result["indicators"].append(indicator)
         result["aliases"].append({"indicator_id": indicator["indicator_id"], "file_id": file["file_id"],
                                   "sheet_index": sheet["index"], "row_num": row_num,

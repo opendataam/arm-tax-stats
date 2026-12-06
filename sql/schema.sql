@@ -100,9 +100,15 @@ CREATE TABLE raw_xlsx_cell (
     value_number DOUBLE,
     value_bool BOOLEAN,
     formula VARCHAR,
+    formula_type VARCHAR,
+    formula_ref VARCHAR,
+    formula_shared_index VARCHAR,
     PRIMARY KEY (file_id, sheet_index, row_num, col_num)
 );
-COMMENT ON TABLE raw_xlsx_cell IS 'Lossless dump of every non-empty XLSX cell, including formulas and source coordinates.';
+COMMENT ON TABLE raw_xlsx_cell IS 'Lossless dump of every non-empty XLSX cell, including formula definitions, shared-formula relationships and source coordinates.';
+COMMENT ON COLUMN raw_xlsx_cell.formula_type IS 'standard for an explicit formula, shared for a shared-formula master or follower.';
+COMMENT ON COLUMN raw_xlsx_cell.formula_ref IS 'Cell range declared by a shared-formula master.';
+COMMENT ON COLUMN raw_xlsx_cell.formula_shared_index IS 'OOXML shared-formula index linking followers to a master on the same sheet.';
 
 CREATE TABLE dim_table (
     table_id VARCHAR PRIMARY KEY,
@@ -123,7 +129,7 @@ CREATE TABLE dim_indicator (
     label_ru VARCHAR
 );
 COMMENT ON TABLE dim_indicator IS 'Trilingual indicators. indicator_id identifies a code/label variant; series_id links label variants over time.';
-COMMENT ON COLUMN dim_indicator.series_id IS 'Stable time-series key based on the logical table and canonical Armenian label.';
+COMMENT ON COLUMN dim_indicator.series_id IS 'Stable time-series key based on the logical table, immediate parent label when applicable and canonical Armenian label.';
 
 CREATE TABLE dim_indicator_alias (
     indicator_id VARCHAR NOT NULL,
@@ -194,12 +200,14 @@ COMMENT ON COLUMN inspection_event.reported_quantity IS 'Quantity explicitly pri
 COMMENT ON COLUMN inspection_event.taxpayer_name_hy IS 'Official taxpayer name as published. Proper names are intentionally not machine-translated.';
 
 CREATE TABLE dim_legal_act (
-    act_code INTEGER PRIMARY KEY,
+    file_id VARCHAR NOT NULL,
+    act_code INTEGER NOT NULL,
     name_hy VARCHAR NOT NULL,
     name_en VARCHAR,
-    name_ru VARCHAR
+    name_ru VARCHAR,
+    PRIMARY KEY (file_id, act_code)
 );
-COMMENT ON TABLE dim_legal_act IS 'Legal act codebook supplied in the annual inspection workbooks.';
+COMMENT ON TABLE dim_legal_act IS 'Legal act codebooks supplied in each annual inspection workbook.';
 
 CREATE TABLE inspection_legal_norm (
     file_id VARCHAR NOT NULL,

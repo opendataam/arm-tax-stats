@@ -7,7 +7,7 @@ File: `data/arm_tax_stats.duckdb`. The build writes `data/arm_tax_stats.building
 ## Layers
 
 1. **Provenance (`meta_*`)** — website languages/pages, API types/groups/documents, files and sheets.
-2. **Lossless source (`raw_xlsx_cell`)** — every non-empty source cell and formula with XLSX coordinates.
+2. **Lossless source (`raw_xlsx_cell`)** — every non-empty source cell, formula definitions and shared-formula relationships with XLSX coordinates.
 3. **Dimensions (`dim_*`)** — logical tables, indicators and aliases, units and legal acts, with hy/en/ru labels.
 4. **Normalized facts** — `revenue_observation`, `inspection_event`, `inspection_legal_norm`, `inspection_appeal`.
 5. **Text and translations** — `source_note` and `translation`.
@@ -26,7 +26,7 @@ erDiagram
     meta_file ||--o{ inspection_event : file_id
     inspection_event ||--o{ inspection_legal_norm : source_row
     inspection_event ||--o{ inspection_appeal : source_row
-    dim_legal_act ||--o{ inspection_legal_norm : act_code
+    dim_legal_act ||--o{ inspection_legal_norm : file_act
 ```
 
 ## Grain of the main tables
@@ -47,6 +47,8 @@ Primary keys use source coordinates, so repeated values in different publication
 Armenian is the source language of the workbooks. English and Russian names are stored directly in dimensions, document metadata, notes and categorical inspection fields. Facts link to dimensions rather than duplicating translations for every value.
 
 `translation` is built from `data/translations/labels.csv` and `overrides.csv`. `method` distinguishes Google machine translation from manual overrides; `reviewed` is a separate flag. Proper nouns such as taxpayer names are excluded by design.
+
+Legal-act codebooks are keyed by `file_id` and `act_code`; names and translations are always joined within the same annual workbook.
 
 To query Russian labels, select `indicator_ru`, `unit_ru`, `legal_act_ru`, etc.; for English select the corresponding `_en` columns. All three are available in the same view, avoiding separate language-specific fact tables.
 

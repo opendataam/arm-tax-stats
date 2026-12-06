@@ -54,7 +54,7 @@ SELECT n.file_id, f.reference_year, n.sheet_index, n.row_num, n.norm_seq, n.norm
 FROM inspection_legal_norm n
 JOIN meta_file f USING (file_id)
 JOIN inspection_event e USING (file_id, sheet_index, row_num)
-LEFT JOIN dim_legal_act a USING (act_code);
+LEFT JOIN dim_legal_act a ON a.file_id = n.file_id AND a.act_code = n.act_code;
 COMMENT ON VIEW v_inspection_legal_norm IS 'Legal norms cited in inspection reports with the trilingual legal-act codebook.';
 
 CREATE VIEW v_sources AS

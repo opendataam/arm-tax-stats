@@ -1,21 +1,21 @@
 {
   "format_version": 1,
-  "created_at": "2026-12-04T06:40:01.085912+00:00",
+  "created_at": "2026-12-06T14:35:44.942211+00:00",
   "source_database": {
     "file": "arm_tax_stats.duckdb",
-    "size_bytes": 96743424,
-    "sha256": "cda5fea6375574a74c74674b20a68fc65408980bf4d7304cb9e717d36dc783f6"
+    "size_bytes": 97529856,
+    "sha256": "3a16a9a72902d1f86e0a16928fa1fd61f4933274238bbe7aeb96c446d920ff5a"
   },
   "compressed_database": {
     "file": "arm_tax_stats.duckdb.zst",
     "compression": "ZStandard",
     "level": 19,
-    "size_bytes": 15281426,
-    "sha256": "c3023093dc36a8f17c0ca17d2caccfcdb2ad48df2e9c2cc3b18441e4c67b346e"
+    "size_bytes": 15039676,
+    "sha256": "dcdf917b290782496bc59d7c95e61a113ae17e205d65ccdd9d6309826b4f837d"
   },
   "parquet_compression": "ZStandard",
   "verification": "Exact two-way EXCEPT ALL comparison for every table and view",
-  "compression_ratio": 6.331,
+  "compression_ratio": 6.485,
   "objects": [
     {
       "name": "dim_indicator",
@@ -52,8 +52,8 @@
           "type": "VARCHAR"
         }
       ],
-      "size_bytes": 12524,
-      "sha256": "a1da9da32670534a4c202d15cc547b392d9e1bdd27fef4aa541e1126be532f58",
+      "size_bytes": 12576,
+      "sha256": "d7ef08facedf6b1090e8941020da12d5f0977e526d591cb72f5f6d28334e09e2",
       "verified": true
     },
     {
@@ -95,8 +95,12 @@
       "name": "dim_legal_act",
       "kind": "table",
       "file": "dim_legal_act.parquet",
-      "rows": 44,
+      "rows": 347,
       "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
         {
           "name": "act_code",
           "type": "INTEGER"
@@ -114,8 +118,8 @@
           "type": "VARCHAR"
         }
       ],
-      "size_bytes": 7227,
-      "sha256": "d7d06ed7ba6ae6f15784a01fc0f525a5aaaf77415254b81197be75ef2bf0c235",
+      "size_bytes": 8513,
+      "sha256": "b6b40bfc9f2cd420d3f0dd44b1ac4de0cd7c177e8bfb326767d7fc29c86d9cad",
       "verified": true
     },
     {
@@ -736,15 +740,15 @@
           "type": "DOUBLE"
         }
       ],
-      "size_bytes": 5770,
-      "sha256": "4d00a1c2a236ecd41998fbf91a7c3d57f785e2ebfa356ad1c4b9cec501026667",
+      "size_bytes": 5785,
+      "sha256": "d16a46f9428effeab72617f6ee0edb0188236e9fa3b81be8aa96314e934dfdbb",
       "verified": true
     },
     {
       "name": "qc_summary",
       "kind": "table",
       "file": "qc_summary.parquet",
-      "rows": 17,
+      "rows": 19,
       "columns": [
         {
           "name": "check_name",
@@ -759,8 +763,8 @@
           "type": "VARCHAR"
         }
       ],
-      "size_bytes": 1283,
-      "sha256": "25b86b9ca69d5a50b9f6975fc4a5edb823892a9c2bc44ed68ee6c0d72b26883e",
+      "size_bytes": 1364,
+      "sha256": "e31d23fac675cf51a0fa7a2929737cd262e82d039dc92579af34830278593b20",
       "verified": true
     },
     {
@@ -843,10 +847,22 @@
         {
           "name": "formula",
           "type": "VARCHAR"
+        },
+        {
+          "name": "formula_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "formula_ref",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "formula_shared_index",
+          "type": "VARCHAR"
         }
       ],
-      "size_bytes": 8126540,
-      "sha256": "51c6d2f47f31ba2eae443ba1d3cd6d9f0a1eeca8ba6cd00425cac0ec6f50cb62",
+      "size_bytes": 8139039,
+      "sha256": "7076b99e608381692cfe8e92ed494a3c663ffb79176c0e6f90f19d896706dbb1",
       "verified": true
     },
     {
@@ -1180,15 +1196,15 @@
           "type": "VARCHAR"
         }
       ],
-      "size_bytes": 2185183,
-      "sha256": "a988c225cd2524fbb12e1575410f30acf3820eb5c997e3acc4a48ac229c1398d",
+      "size_bytes": 2184555,
+      "sha256": "c843ce29590ba10dc2976f3c34176315bbddccea49c3967fac15e5626f3d41d7",
       "verified": true
     },
     {
       "name": "v_revenue_latest",
       "kind": "view",
       "file": "v_revenue_latest.parquet",
-      "rows": 6398,
+      "rows": 7007,
       "columns": [
         {
           "name": "file_id",
@@ -1343,8 +1359,8 @@
           "type": "VARCHAR"
         }
       ],
-      "size_bytes": 172774,
-      "sha256": "ff11842e8107a9abfaeaf7257f64afe95142e498f46ae8e8419e4d8f86b406cf",
+      "size_bytes": 185701,
+      "sha256": "91fb27baef47158ebb1ba44eb5000565d1d8b66d25645d3101e9420ec217110d",
       "verified": true
     },
     {
@@ -1506,8 +1522,8 @@
           "type": "VARCHAR"
         }
       ],
-      "size_bytes": 215161,
-      "sha256": "4ead4261a83a882140e13bc04a366eb63ea9bdf3b47a79b275d1797bdfddc902",
+      "size_bytes": 217750,
+      "sha256": "a9639127e227aadf1f792e9664854dc5f89e8bcab5120786bf15ae440bde7551",
       "verified": true
     },
     {

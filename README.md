@@ -4,7 +4,7 @@
 
 A reproducible collector, trilingual [DuckDB](https://duckdb.org/) database and documentation for the tax statistics published by the State Revenue Committee of the Republic of Armenia (SRC) in the [Tax statistics section](https://src.am/am/taxStatisticsPage?id=127).
 
-The current catalogue contains **114 XLSX files**: 106 publications on controlled revenues and budget refunds (2018–2026) and 8 annual reports on inspections, re-inspections and studies (2018–2025). The built database contains **1,657,296 source cells**, **38,381 revenue observations**, **172,773 inspection event rows** and **6,398 latest-edition revenue rows**, with complete English/Russian label coverage. The website has Armenian, Russian and English interfaces, but all files currently linked in this section are Armenian. The empty “Large Taxpayer Monitoring” subsection is recorded in the source manifests.
+The current catalogue contains **114 XLSX files**: 106 publications on controlled revenues and budget refunds (2018–2026) and 8 annual reports on inspections, re-inspections and studies (2018–2025). The built database contains **1,657,296 source cells**, **38,381 revenue observations**, **172,773 inspection event rows** and **7,007 latest-edition revenue rows**, with complete English/Russian label coverage. The website has Armenian, Russian and English interfaces, but all files currently linked in this section are Armenian. The empty “Large Taxpayer Monitoring” subsection is recorded in the source manifests.
 
 ## Deliverables
 
@@ -180,9 +180,9 @@ make notebook
 | `v_revenue_observation` | every published amount, growth rate and share with trilingual labels and source-cell lineage |
 | `v_revenue_latest` | one latest value per logical series and period, removing repeated monthly editions |
 | `v_inspection_event` | inspection/study rows, taxpayer identifiers, dates and translated categorical fields |
-| `v_inspection_legal_norm` | individual legal norms joined to the trilingual legal-act codebook |
+| `v_inspection_legal_norm` | individual legal norms joined to the trilingual legal-act codebook from the same file |
 | `meta_file`, `meta_sheet` | complete provenance and parsing status for every file and sheet |
-| `raw_xlsx_cell` | lossless source cells, including formulas and XLSX coordinates |
+| `raw_xlsx_cell` | lossless source cells, including formula definitions, shared-formula relationships and XLSX coordinates |
 | `source_note` | trilingual titles, headers, explanatory notes and chart captions |
 | `translation` | translation memory, method and review flag |
 | `qc_summary` | quality checks produced on every build |

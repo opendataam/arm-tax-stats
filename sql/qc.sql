@@ -22,10 +22,38 @@ FROM meta_sheet s LEFT JOIN (
 WHERE s.n_cells <> coalesce(c.n, 0);
 
 INSERT INTO qc_summary
+WITH unresolved AS (
+    SELECT DISTINCT s.file_id, s.sheet_index, s.formula_shared_index
+    FROM raw_xlsx_cell s
+    WHERE s.formula_type = 'shared'
+      AND (s.formula_shared_index IS NULL OR NOT EXISTS (
+          SELECT 1 FROM raw_xlsx_cell m
+          WHERE m.file_id = s.file_id AND m.sheet_index = s.sheet_index
+            AND m.formula_shared_index = s.formula_shared_index
+            AND m.formula IS NOT NULL AND m.formula_ref IS NOT NULL
+      ))
+)
+SELECT 'shared_formula_links', CASE WHEN count(*) = 0 THEN 'OK' ELSE 'ERROR' END,
+       count(*) || ' shared-formula groups without a master'
+FROM unresolved;
+
+INSERT INTO qc_summary
 SELECT 'revenue_periods', CASE WHEN count(*) = 0 THEN 'OK' ELSE 'ERROR' END, count(*) || ' invalid periods'
 FROM revenue_observation
 WHERE period_start_month NOT BETWEEN 1 AND 12 OR period_end_month NOT BETWEEN 1 AND 12
    OR period_start_month > period_end_month OR period_type NOT IN ('month', 'quarter', 'ytd', 'year');
+
+INSERT INTO qc_summary
+WITH collisions AS (
+    SELECT o.file_id, i.series_id, o.period_year, o.period_start_month, o.period_end_month,
+           o.period_type, o.measure, o.unit_code
+    FROM revenue_observation o JOIN dim_indicator i USING (indicator_id)
+    GROUP BY ALL
+    HAVING count(*) > 1
+)
+SELECT 'revenue_series_collisions', CASE WHEN count(*) = 0 THEN 'OK' ELSE 'ERROR' END,
+       count(*) || ' same-publication groups with multiple source cells'
+FROM collisions;
 
 INSERT INTO qc_revenue_ytd_difference
 WITH sums AS (
@@ -86,8 +114,8 @@ SELECT 'legal_norm_act_codes', CASE WHEN count(*) = 0 THEN 'OK' ELSE 'WARN' END,
 FROM inspection_legal_norm WHERE act_code IS NULL;
 
 INSERT INTO qc_summary
-SELECT 'legal_act_references', CASE WHEN count(*) = 0 THEN 'OK' ELSE 'WARN' END, count(*) || ' references absent from codebook'
-FROM inspection_legal_norm n LEFT JOIN dim_legal_act a USING (act_code)
+SELECT 'legal_act_references', CASE WHEN count(*) = 0 THEN 'OK' ELSE 'WARN' END, count(*) || ' references absent from the same-file codebook'
+FROM inspection_legal_norm n LEFT JOIN dim_legal_act a ON a.file_id = n.file_id AND a.act_code = n.act_code
 WHERE n.act_code IS NOT NULL AND a.act_code IS NULL;
 
 INSERT INTO qc_summary
