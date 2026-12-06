@@ -18,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Raw source files, compressed DuckDB and individual Parquet files are now tracked directly in git; only temporary build files and release-staging archives remain ignored.
 - The uncompressed working DuckDB is no longer tracked; restore it locally with `make clean && make decompress` while keeping only `.duckdb.zst` in the repository.
 
+## [data-2026-12-06] - 2026-12-06
+
 ### Fixed
 
 - Parent-aware revenue series identities and build-blocking checks for same-publication series collisions.
